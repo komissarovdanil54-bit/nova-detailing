@@ -1,0 +1,28 @@
+{
+  "name": "nova-detailing",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "model": "node tools/model.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.2.0",
+    "@fontsource/oswald": "^5.2.0",
+    "gsap": "^3.13.0",
+    "three": "~0.185.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.2.0",
+    "@gltf-transform/extensions": "^4.2.0",
+    "@gltf-transform/functions": "^4.2.0",
+    "@types/three": "~0.185.0",
+    "meshoptimizer": "^1.0.0",
+    "playwright-core": "^1.56.0",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.2",
+    "vite": "^7.2.0"
+  }
+}

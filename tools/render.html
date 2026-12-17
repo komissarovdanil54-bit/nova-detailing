@@ -1,0 +1,14 @@
+<!doctype html><link rel="icon" href="/favicon.svg"><body style="background:#333"><canvas></canvas><script type=module>
+import {makeStudio} from '/src/studio'
+import {heroShot} from '/src/camera'
+import {labShots,comparison,wideShots} from '/src/shots'
+const c=document.querySelector('canvas'),s=await makeStudio(c)
+window.studio=s
+window.capture=([shot,w,h,angle,mode])=>{
+  s.surface.apply(...(mode||[0,0,0,0]))
+  const ok=s.render(typeof shot==='number'?(shot>=4?wideShots[shot-4]:labShots[shot]):shot==='compare'?comparison:shot||heroShot,w,h,angle)
+  if(!ok)throw Error("Shader failure")
+  console.log(s.renderer.info.render.calls,s.renderer.info.render.triangles)
+  return c.toDataURL()
+}
+</script>

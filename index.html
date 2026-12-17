@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ru" data-type="service">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="page-type" content="service">
+  <meta name="site-kind" content="other">
+  <meta name="theme-color" content="#08090B">
+  <title>NOVA DETAILING — студия детейлинга | Демо NOVA VISUAL STUDIO</title>
+  <meta name="description" content="Демонстрационный сайт студии детейлинга. Посмотрите, как меняется кузов Porsche в NOVA LAB, сравните покрытия и рассчитайте стоимость ухода.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="NOVA DETAILING — Совершенство в каждой детали">
+  <meta property="og:description" content="Интерактивная лаборатория детейлинга. Демо-проект NOVA VISUAL STUDIO.">
+  <meta property="og:image" content="/share.jpg">
+  <link rel="icon" href="/favicon.svg">
+  <link rel="preload" href="/img/hero.webp" as="image">
+  <link rel="stylesheet" href="/src/style.css">
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="titanium" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#f8faff"/><stop offset=".45" stop-color="#bac4d3"/><stop offset="1" stop-color="#485872"/>
+    </linearGradient>
+    <symbol id="nova" viewBox="0 0 1060 208">
+      <g transform="translate(36 4) skewX(-10)">
+        <path d="M0 200V0H75L187 117V0H249V200H179L62 78V200Z"/>
+        <path fill-rule="evenodd" d="M337 0H466Q532 0 532 63V137Q532 200 466 200H337Q271 200 271 137V63Q271 0 337 0ZM360 51Q338 51 338 73V127Q338 149 360 149H443Q465 149 465 127V73Q465 51 443 51Z"/>
+        <path d="M536 0H612L681 135L750 0H825L714 200H646Z"/>
+        <path d="M740 200L852 0H920L1030 200H956L884 63L851 126H895L919 172H827L812 200Z"/>
+      </g>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  </defs>
+</svg>
+<header><div class="wrap bar">
+  <a class="brand" href="#home" aria-label="NOVA Detailing — начало страницы"><svg aria-hidden="true"><use href="#nova"/></svg><span>DETAILING</span></a>
+  <nav id="nav" aria-label="Главное меню">
+    <a href="#studio">О студии</a><a href="#services">Услуги</a><a href="#lab">NOVA LAB</a><a href="#works">Работы</a><a href="#contacts">Контакты</a>
+  </nav>
+  <button class="btn outline" data-book>Записаться <svg><use href="#arrow"/></svg></button>
+  <button id="menu" aria-label="Открыть меню" aria-controls="nav" aria-expanded="false"><i></i><i></i></button>
+</div></header>
+<main id="main">
+<section class="hero" id="home" data-enter>
+  <div class="wrap">
+    <div class="stage">
+      <svg class="word" viewBox="0 0 1060 208" aria-hidden="true"><use href="#nova" fill="url(#titanium)"/></svg>
+      <div class="vehicle" id="showcase"><img fetchpriority="high" src="/img/hero.webp" alt="Чёрный Porsche 911 GT3 RS под холодным студийным светом"></div>
+      <div class="index micro"><i></i>СТУДИЯ ДЕТЕЙЛИНГА</div>
+      <div class="spec micro">PORSCHE 911 GT3 RS <b>/</b> 992</div>
+      <div class="angles">
+        <button aria-label="Предыдущий ракурс" data-view="-1">←</button><span class="micro" id="view-count" aria-live="polite">01 / 03</span><button aria-label="Следующий ракурс" data-view="1">→</button>
+      </div>
+      <span class="micro" id="loading" role="status"></span>
+    </div>
+    <div class="intro">
+      <h1>Совершенство<br><span>в каждой детали</span></h1>
+      <div class="actions">
+        <p>Профессиональный уход, восстановление и&nbsp;защита автомобиля.</p>
+        <div class="buttons"><button class="btn" data-book>Записаться <svg><use href="#arrow"/></svg></button>
+        <a class="btn outline" href="#services">Наши услуги <svg class="down"><use href="#arrow"/></svg></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="about block" id="studio">
+  <div class="wrap">
+    <div><p class="kicker micro">01 / О студии</p>
+      <h2>Под светом<br>видно <em>всё</em></h2>
+      <p class="lead">Прямая линия света на лаке выдаёт даже мелкие царапины. В NOVA DETAILING с такого осмотра начинается работа над кузовом.</p>
+      <p>Проверяем толщину покрытия и подбираем пасту на небольшом участке. После полировки снова включаем направленный свет и смотрим, как меняется отражение.</p>
+    </div>
+    <div class="pair"><img loading="lazy" src="/img/street.webp" alt="Изгибы заднего крыла и антикрыло чёрного Porsche"><img loading="lazy" src="/img/cloth.webp" alt="Мастер располировывает покрытие микрофиброй"></div>
+  </div>
+</section>
+<section class="services block paper" id="services">
+  <div class="wrap">
+    <div class="heading"><div><p class="kicker micro">02 / Направления</p><h2>Услуги</h2></div>
+      <a href="#cost" class="under">Рассчитать стоимость <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+    <div class="offer"><div class="offer-image"></div><div><div id="service-list"></div>
+      <p class="note">Цены демонстрационные, указаны для легкового автомобиля.</p></div>
+    </div>
+  </div>
+</section>
+<section class="lab block" id="lab">
+ <div class="wrap">
+  <div class="heading"><div><p class="kicker micro">03 / Интерактивная лаборатория</p><h2>NOVA <em>LAB</em></h2></div>
+  <p class="note">Демонстрация на Porsche 911 GT3 RS</p></div>
+  <div class="bench">
+    <div class="lab-stage">
+      <div class="lab-visual"><img loading="lazy" src="/img/dull.webp" alt="Покрытие кузова крупным планом"></div>
+      <div class="angles lab-angles" hidden>
+        <button aria-label="Предыдущий ракурс в лаборатории" data-angle="-1">←</button>
+        <span class="micro" id="lab-count" aria-live="polite"></span>
+        <button aria-label="Следующий ракурс в лаборатории" data-angle="1">→</button>
+      </div>
+    </div>
+    <div class="control"><small class="micro" id="mode-id"></small><h3 id="mode-title"></h3><p id="mode-text"></p><div id="adjust"></div><span class="note" id="status3d"></span></div>
+  </div>
+  <div id="modes" role="group" aria-label="Режим обработки"></div>
+ </div>
+</section>
+<section class="compare block">
+  <div class="wrap">
+    <div class="heading"><h2>До и после</h2><label class="note" for="compare">Демо полировки на 3D-модели.<br> Сдвиньте разделитель для сравнения.</label></div>
+    <div class="slider">
+      <img src="/img/before.webp" alt="Потускневший лак с микроцарапинами" loading="lazy">
+      <img src="/img/after.webp" alt="Глянцевый кузов после полировки" loading="lazy">
+      <span class="micro">После</span><span class="micro">До</span>
+      <i aria-hidden="true">↔</i>
+      <input id="compare" type="range" min="0" max="100" value="50" aria-label="Доля кузова после полировки">
+    </div>
+  </div>
+</section>
+<section class="process block" id="process">
+  <div class="wrap">
+    <div class="heading"><div><p class="kicker micro">04 / Процесс</p><h2>Этапы работы</h2></div></div>
+    <div class="story">
+      <div class="frames"></div>
+      <div class="steps">
+      <article><img src="/img/black.webp" loading="lazy" alt="Отражения ламп на крыле Porsche"><span class="micro">01 / 04</span><h3>Диагностика</h3><p>Осматриваем кузов под разными углами. Отмечаем сколы и участки с тонким слоем лака.</p></article>
+      <article><img src="/img/rinse.webp" loading="lazy" alt="Мойка автомобиля водой под давлением"><span class="micro">02 / 04</span><h3>Очистка</h3><p>Смываем дорожную грязь, удаляем следы битума и металлические вкрапления. Сушим стыки и уплотнители.</p></article>
+      <article><img src="/img/tape.webp" loading="lazy" alt="Мастер защищает кромку окна перед обработкой"><span class="micro">03 / 04</span><h3>Обработка</h3><p>Закрываем лентой молдинги и кромки. Полируем панель за панелью, контролируя нагрев лака.</p></article>
+      <article><img src="/img/film.webp" loading="lazy" alt="Монтаж плёнки на антикрыло"><span class="micro">04 / 04</span><h3>Защита</h3><p>Обезжириваем кузов. Наносим керамику или оклеиваем плёнкой наиболее уязвимые зоны.</p></article>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="cost" class="block paper">
+  <div class="wrap">
+    <div class="heading"><div><p class="kicker micro">05 / Калькулятор</p><h2>Стоимость ухода</h2></div><p class="note">Демонстрационные цены в рублях</p></div>
+    <div class="calc"><div id="options"></div><div class="receipt">
+      <h3>Ваш выбор</h3><div id="breakdown"></div>
+      <div class="total">Итого <output id="sum" aria-live="polite"></output></div>
+      <button class="btn" id="book-calc">Перейти к записи <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div></div>
+  </div>
+</section>
+<section id="works" class="block">
+  <div class="wrap">
+    <div class="heading"><div><p class="kicker micro">06 / Работы</p><h2>В фокусе</h2></div><p class="note">Фотоподборка и 3D-визуализации<br> для демонстрационного проекта</p></div>
+    <div class="gallery"></div>
+  </div>
+</section>
+<section id="contacts">
+  <div class="wrap"><div><p class="kicker micro">07 / Контакты</p><h2>Запись в студию</h2><p>Демонстрационная форма. Данные не сохраняются и не отправляются.</p></div>
+    <button class="btn" data-book>Записаться <svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
+</section>
+</main>
+<footer><div class="wrap">
+  <div class="foot-top"></div>
+  <p>Независимый демонстрационный проект. Не связан с Porsche AG.</p>
+  <p>3D-модель <a href="https://sketchfab.com/3d-models/2023-porsche-911-gt3-rs-4318ed7d70544b01bdd9dfaadfcd063a">2023 Porsche 911 GT3 RS</a> — Res1n, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Адаптированы геометрические группы, материалы и свет. Фото — <a href="https://unsplash.com/license">Unsplash</a>.</p>
+  <div class="signature"><span>© <span id="year"></span> NOVA DETAILING</span><span>Концепция и разработка — NOVA VISUAL STUDIO</span></div>
+</div></footer>
+<dialog id="viewer" aria-label="Просмотр галереи"></dialog>
+<dialog id="booking" aria-labelledby="book-title"></dialog>
+</body>
+</html>

@@ -1,0 +1,7 @@
+.qa/
+.npm-cache/
+.taste-skill/
+assets/models/
+references/
+node_modules/
+dist/
