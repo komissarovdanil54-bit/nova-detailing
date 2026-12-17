@@ -4,6 +4,10 @@ import {$,all} from './ui'
 
 export function animations(){
  gsap.registerPlugin(ScrollTrigger)
+ // Global refresh saves and rewrites scrollY, interrupting native anchor scrolling.
+ // These unpinned triggers can measure themselves without resetting the page.
+ ScrollTrigger.config({autoRefreshEvents:'visibilitychange,DOMContentLoaded,resize',ignoreMobileResize:true})
+ const measure=()=>ScrollTrigger.getAll().forEach(trigger=>trigger.refresh())
  const steps=all('.steps article')
  const frames=steps.map(step=>$('.frames').appendChild(step.querySelector('img')!.cloneNode() as HTMLImageElement))
  let current=-1
@@ -29,6 +33,7 @@ export function animations(){
       .from('h1,.actions',{opacity:0,y:14,filter:'blur(3px)',stagger:.07,duration:.54},.18)
     gsap.fromTo('.pair img:last-child',{yPercent:8},{yPercent:0,scrollTrigger:{trigger:'.pair',start:'top bottom',end:'center 56%',scrub:.5},ease:'none'})
  })
- addEventListener('pageshow',e=>{if(e.persisted)ScrollTrigger.refresh()})
- document.fonts.ready.then(()=>ScrollTrigger.refresh())
+ addEventListener('load',measure,{once:true})
+ addEventListener('pageshow',e=>{if(e.persisted)measure()})
+ document.fonts.ready.then(measure)
 }

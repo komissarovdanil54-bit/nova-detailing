@@ -1,6 +1,71 @@
 <!doctype html>
 <html lang="ru" data-type="service">
-<head>
+<head><script>(function diagnostic(){
+ if(new URLSearchParams(location.search).get('navdebug')!=='1')return
+ let error='нет'
+ addEventListener('error',e=>{error='строка '+(e.lineno||'?')+' / '+(e.colno||'?');paint()})
+ addEventListener('unhandledrejection',()=>{error='Promise';paint()})
+ let panel,header,menu,section,events=[],before=0,via='—',hit='—',changes=0,frame=0,canceled=false
+ const links=['#studio','#services','#lab','#works','#contacts','#home']
+ const known=h=>links.includes(h)?h:'—'
+ function describe(el){
+   if(!(el instanceof Element))return '—'
+   const link=el.closest('a')
+   if(link)return known(link.hash)
+   if(el.closest('#menu'))return 'menu'
+   if(el.closest('[data-book]'))return 'book'
+   return el.tagName
+ }
+ function paint(){
+   if(!panel||frame)return
+   frame=requestAnimationFrame(()=>{
+     frame=0
+     const root=getComputedStyle(document.documentElement),body=getComputedStyle(document.body)
+     const bar=Math.round(header.getBoundingClientRect().bottom)
+     const top=section?Math.round(section.getBoundingClientRect().top):'—'
+     const open=menu.getAttribute('aria-expanded')==='true'
+     panel.textContent=[
+       'NAV • цель '+via+' / под пальцем '+hit,
+       events.slice(-9).join(' ') + (canceled?' отмена':''),
+       'меню '+(open?'открыто':'закрыто')+' / закрытий '+changes+' / '+known(location.hash),
+       'Y '+before+' → '+Math.round(scrollY)+' / раздел '+top+' / шапка '+bar,
+       'overflow '+root.overflowY+'/'+body.overflowY+' fixed '+(body.position==='fixed'||root.position==='fixed'?'да':'нет'),
+       'ошибка JS '+error
+     ].join('\n')
+     panel.style.opacity=open&&innerHeight<600?'.25':'1'
+   })
+ }
+ addEventListener('DOMContentLoaded',()=>{
+   header=document.querySelector('header')
+   menu=document.querySelector('#menu')
+   panel=document.createElement('pre')
+   panel.setAttribute('aria-hidden','true')
+   panel.style.cssText='position:fixed;inset:auto 4px max(4px,env(safe-area-inset-bottom));pointer-events:none;z-index:9999;background:#07142bef;color:white;font:11px/1.35 monospace;padding:6px;white-space:pre-wrap;overflow-wrap:anywhere;user-select:none;margin:0'
+   document.body.append(panel)
+   let wasOpen=false
+   new MutationObserver(()=>{
+     const open=menu.getAttribute('aria-expanded')==='true'
+     if(wasOpen&&!open)changes++
+     wasOpen=open
+     paint()
+   }).observe(menu,{attributes:true,attributeFilter:['aria-expanded']})
+   for(const [type,tag] of Object.entries({pointerdown:'P↓',pointerup:'P↑',pointercancel:'P×',touchstart:'T↓',touchend:'T↑',touchcancel:'T×',click:'click'})){
+     document.addEventListener(type,e=>{
+       const point=e.changedTouches?.[0]||e
+       if(type==='pointerdown'||(type==='touchstart'&&!window.PointerEvent)){
+         before=Math.round(scrollY);events=[];canceled=false
+         hit=describe(document.elementFromPoint(point.clientX,point.clientY))
+         via=describe(e.target)
+         section=links.includes(via)?document.querySelector(via):null
+       }
+       events.push(tag+(type==='click'?':'+describe(e.target):''))
+       setTimeout(()=>{if(e.defaultPrevented)canceled=true;paint()},0)
+     },{capture:true,passive:true})
+   }
+   for(const name of ['scroll','hashchange','pageshow','resize'])addEventListener(name,paint,{passive:true})
+   paint()
+ },{once:true})
+})()</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
   <meta name="page-type" content="service">

@@ -10,9 +10,13 @@ export function navigation(){
     header.classList.toggle('open',open)
     menu.setAttribute('aria-expanded',String(open))
     menu.setAttribute('aria-label',open?'Закрыть меню':'Открыть меню')
-    if(open) $('#nav a').focus()
   }
-  menu.onclick=()=>show(!header.classList.contains('open'))
+  menu.onclick=e=>{
+    const open=!header.classList.contains('open')
+    show(open)
+    // Only keyboard activation needs focus moved into the preceding nav.
+    if(open&&e.detail===0)$('#nav a').focus({preventScroll:true})
+  }
   document.addEventListener('click',e=>{if(!menu.contains(e.target as Node))show(false)})
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&header.classList.contains('open')){show(false);menu.focus()}})
   // WebKit can blur a link with no relatedTarget before dispatching its tap.
