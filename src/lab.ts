@@ -6,13 +6,17 @@ const modes=[
   ['Студийный свет','Переключите свет и проследите за отражением полос на лаке. Стрелками выберите ракурс для осмотра.','Боковой','Верхний','light','strip']
 ]
 export const controls={mode:0,option:0,view:0,labView:0,update:(_instant=false,_angleOnly=false)=>{}}
+function plate(img:HTMLImageElement,src:string){
+  img.dataset.plate=src
+  if(!img.parentElement?.classList.contains('live')&&img.getAttribute('src')!==src)img.src=src
+}
 export function laboratory(){
  const c=controls
  const updatePlate=()=>{
     const img=$<HTMLImageElement>('.lab-visual img')
     const wide=c.mode>=2
     const suffix=wide?['','-side','-rear'][c.labView]:''
-    img.src='/img/'+modes[c.mode][4+c.option]+suffix+'.webp'
+    plate(img,'/img/'+modes[c.mode][4+c.option]+suffix+'.webp')
     img.alt=modes[c.mode][0]+' — '+modes[c.mode][2+c.option]+(wide?', '+['спереди','сбоку','сзади'][c.labView]:'')
     $('.lab-angles').hidden=!wide
     $('#lab-count').textContent='0'+(c.labView+1)+' / 03'
@@ -46,7 +50,7 @@ export function laboratory(){
    $('#showcase').dataset.angleIndex=String(c.view)
    $('#view-count').textContent='0'+(c.view+1)+' / 03'
    const img=$<HTMLImageElement>('#showcase img')
-   img.src='/img/'+['hero','side','back'][c.view]+'.webp'
+   plate(img,'/img/'+['hero','side','back'][c.view]+'.webp')
    img.alt='Porsche 911 GT3 RS, '+['вид спереди в три четверти','вид сбоку','вид сзади в три четверти'][c.view]
    c.update(!e.detail)
  })
@@ -61,10 +65,18 @@ export function laboratory(){
       slider.clientWidth-cut<beforeLabel.offsetWidth+inset?'after':'split'
  }
  new ResizeObserver(compare).observe(slider)
+ // A native range can jump on touch-down before pan-y takes over.
+ let initial=slider.value
+ slider.onpointerdown=e=>{if(e.isPrimary)initial=slider.value}
+ slider.onpointercancel=e=>{
+   if(e.isPrimary&&e.pointerType==='touch'){
+     slider.value=initial
+     compare()
+   }
+ }
  slider.oninput=compare
  compare()
- const nav=navigator as Navigator & {deviceMemory?:number,connection?:{saveData?:boolean}}
- if(nav.connection?.saveData||(nav.deviceMemory??8)<=2||navigator.hardwareConcurrency<=2||!window.WebGL2RenderingContext){
+ if(!window.WebGL2RenderingContext){
    $('#status3d').textContent='Облегчённый режим'
    return
  }

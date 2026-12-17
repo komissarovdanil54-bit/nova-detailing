@@ -6,7 +6,10 @@ export function animations(){
  gsap.registerPlugin(ScrollTrigger)
  const steps=all('.steps article')
  const frames=steps.map(step=>$('.frames').appendChild(step.querySelector('img')!.cloneNode() as HTMLImageElement))
+ let current=-1
  function chapter(index:number){
+   if(current===index)return
+   current=index
    steps.forEach((s,i)=>{
      s.classList.toggle('on',index===i)
      frames[i].classList.toggle('on',index===i)
@@ -26,5 +29,6 @@ export function animations(){
       .from('h1,.actions',{opacity:0,y:14,filter:'blur(3px)',stagger:.07,duration:.54},.18)
     gsap.fromTo('.pair img:last-child',{yPercent:8},{yPercent:0,scrollTrigger:{trigger:'.pair',start:'top bottom',end:'center 56%',scrub:.5},ease:'none'})
  })
+ addEventListener('pageshow',e=>{if(e.persisted)ScrollTrigger.refresh()})
  document.fonts.ready.then(()=>ScrollTrigger.refresh())
 }

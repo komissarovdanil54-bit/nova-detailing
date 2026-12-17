@@ -15,7 +15,10 @@ export function navigation(){
   menu.onclick=()=>show(!header.classList.contains('open'))
   document.addEventListener('click',e=>{if(!menu.contains(e.target as Node))show(false)})
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&header.classList.contains('open')){show(false);menu.focus()}})
-  header.addEventListener('focusout',e=>{if(!header.contains(e.relatedTarget as Node))show(false)})
+  // WebKit can blur a link with no relatedTarget before dispatching its tap.
+  document.addEventListener('focusin',e=>{
+    if(header.classList.contains('open')&&!header.contains(e.target as Node))show(false)
+  })
   matchMedia('(max-width:900px)').onchange=()=>show(false)
   // Keep the keyboard target visible even if Tab interrupts smooth anchor scrolling.
   document.addEventListener('focusin',event=>{
@@ -26,8 +29,9 @@ export function navigation(){
       el.scrollIntoView({block:'center',behavior:'instant'})
   })
   const links=all<HTMLAnchorElement>('#nav a')
+  const sections=all('main section[id]')
   function highlight(){
-    const section=all('main section[id]').filter(el=>el.getBoundingClientRect().top<=innerHeight*.35).pop()
+    const section=sections.filter(el=>el.getBoundingClientRect().top<=innerHeight*.35).pop()
     const end=scrollY+innerHeight>=document.documentElement.scrollHeight-4
     links.forEach(a=>{
       const active=a.hash==='#'+(end?'contacts':section?.id)
@@ -37,5 +41,6 @@ export function navigation(){
     })
   }
   highlight()
+  addEventListener('resize',highlight)
   addEventListener('scroll',highlight,{passive:true})
 }

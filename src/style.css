@@ -45,14 +45,14 @@ nav a:hover:after,nav a.active:after{transform:scaleX(1)}
 #menu{display:none}
 .micro{font:normal clamp(11px,.88vw,16px)/1.3 var(--mono);letter-spacing:.075em;text-transform:uppercase}
 .hero{position:relative;isolation:isolate;overflow:clip;background:var(--black)}
-.hero .wrap{height:max(686px,100svh);padding-block:var(--nav) clamp(36px,6.6vh,95px);display:flex;flex-direction:column}
+.hero .wrap{height:max(686px,100vh);height:max(686px,100svh);padding-block:var(--nav) clamp(36px,6.6vh,95px);display:flex;flex-direction:column}
 .stage{position:relative;flex:1;isolation:isolate}
 .stage:before,.stage:after{content:'';position:absolute;left:50%;width:100vw;transform:translateX(-50%);pointer-events:none;z-index:-3}
 .stage:before{inset-block:0 27%;background:radial-gradient(ellipse 52% 68% at 51% 99%,#5288de 0%,#1d4b96 32%,#0b2145 60%,transparent 100%)}
 .stage:after{top:73%;height:34%;background:radial-gradient(ellipse 46% 32% at 50% 26%,#94b9e54a,transparent 95%),radial-gradient(ellipse 66% 94% at 50% 0%,#6381a5,#203651 46%,#101924 72%,transparent),linear-gradient(to bottom,#0b1220,transparent 83%)}
 .word,.vehicle{position:absolute;left:50%;translate:-50% -50%}
 .word{width:min(90%,117vh);max-width:none;top:31%;height:42%;overflow:visible}
-.vehicle{width:min(95%,128svh);top:57%;aspect-ratio:15/7;z-index:1;pointer-events:none}
+.vehicle{width:95%;width:min(95%,128svh);top:57%;aspect-ratio:15/7;z-index:1;pointer-events:none}
 .vehicle[data-angle-index="2"]{width:min(90%,117svh)}
 .vehicle :is(img,canvas),.lab-visual :is(img,canvas){position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .vehicle canvas,.lab-visual canvas{opacity:0}
@@ -86,7 +86,7 @@ h1 span{color:var(--silver)}
  #menu[aria-expanded=true] i:first-child{transform:translateY(4.5px) rotate(45deg)}
  #menu[aria-expanded=true] i:last-child{transform:translateY(-4.5px) rotate(-45deg)}
  .bar .btn{margin-left:auto;margin-right:15px}
- header nav{display:none;position:absolute;inset:var(--nav) 0 auto;max-height:calc(100dvh - var(--nav));padding:var(--gap) var(--pad) 60px;background:var(--black);overflow:auto;font:500 32px var(--title);text-transform:uppercase}
+ header nav{display:none;position:absolute;inset:var(--nav) 0 auto;max-height:calc(100vh - var(--nav));max-height:calc(100dvh - var(--nav));padding:var(--gap) var(--pad) 60px;background:var(--black);overflow:auto;font:500 32px var(--title);text-transform:uppercase}
  header.open nav{display:grid;gap:8px;box-shadow:0 60vh 0 60vh #0009}
  header nav a{padding:9px 0;border-bottom:1px solid var(--line)}
  .intro{align-items:flex-start;flex-direction:column;gap:24px}
@@ -200,6 +200,7 @@ em{color:var(--sky);font-style:normal}
 footer p{margin-bottom:10px}
 footer p a{text-decoration:underline;text-underline-offset:3px}
 footer a:hover{color:var(--sky)}
+footer{padding-bottom:env(safe-area-inset-bottom,0px)}
 .signature{border-top:1px solid var(--line);margin-top:44px;padding-block:32px}
 @media(max-width:900px){
  .about .wrap,.offer,.heading,#contacts .wrap,.signature{flex-direction:column;align-items:stretch}
@@ -362,7 +363,7 @@ dialog::backdrop{background:#04060cd9}
 .close,#viewer div button{font:28px Arial;width:46px;height:46px;border:1px solid var(--line);border-radius:50%}
 .close{position:absolute;right:14px;top:14px}
 .close:hover,#viewer div button:hover{background:var(--blue)}
-#viewer{inset:0;width:100%;height:100dvh;max-width:none;max-height:none;background:radial-gradient(ellipse at center,#1d273b,#050609 76%);border:0;padding:0}
+#viewer{inset:0;width:100%;height:100vh;height:100dvh;max-width:none;max-height:none;background:radial-gradient(ellipse at center,#1d273b,#050609 76%);border:0;padding:0 0 env(safe-area-inset-bottom,0px)}
 #viewer img{width:100%;height:calc(100% - 160px);margin-top:70px;object-fit:contain}
 #viewer div{display:flex;gap:20px;align-items:center;justify-content:center;height:90px}
 #booking h2{font-size:clamp(31px,4vw,48px);padding-right:36px}

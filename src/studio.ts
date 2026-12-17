@@ -61,6 +61,7 @@ export async function makeStudio(canvas:HTMLCanvasElement){
   renderer.toneMappingExposure=.89
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(26,2,.05,60)
   const {scene:car}=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('/gt3.glb')
+    .catch(error=>{renderer.dispose();throw error})
   const box=new T.Box3().setFromObject(car,true)
   const scale=4.57/(box.max.x-box.min.x)
   car.scale.setScalar(scale)
@@ -114,12 +115,17 @@ export async function makeStudio(canvas:HTMLCanvasElement){
     return !shaderFailed&&!renderer.getContext().isContextLost()
   }
   function dispose(){
+    const textures=new Set<T.Texture>()
     scene.traverse(o=>{
       if(!(o instanceof T.Mesh))return
       o.geometry.dispose()
-      for(const t of Object.values(o.material))if(t instanceof T.Texture)t.dispose()
+      for(const t of Object.values(o.material))if(t instanceof T.Texture)textures.add(t)
       o.material.dispose()
     })
+    for(const texture of textures){
+      texture.dispose()
+      if(typeof ImageBitmap!=='undefined'&&texture.image instanceof ImageBitmap)texture.image.close()
+    }
     surface.dispose();env.dispose();renderer.dispose()
   }
   return {render,dispose,surface,paints,scene,key,blue,renderer}
